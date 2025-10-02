@@ -1,0 +1,13 @@
+{
+  "name": "ts-backend-production-template",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "progsolos",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "index.js"
+  }
+}
