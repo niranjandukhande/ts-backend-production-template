@@ -2,6 +2,7 @@ import config from './config/config'
 import app from './app'
 import logger from './util/logger'
 import databaseService from './service/databaseService'
+import { initRateLimiter } from './config/rateLimiter'
 
 const server = app.listen(config.PORT)
 
@@ -15,17 +16,21 @@ const server = app.listen(config.PORT)
                 CONNECTION_NAME: connection.name
             }
         })
-        logger.info(`Application started`, {
+
+        initRateLimiter(connection)
+        logger.info(`RATE_LIMITER_INITIATED`)
+
+        logger.info(`APPLICATION STARTED`, {
             meta: {
                 PORT: config.PORT,
                 SERVER_URL: config.SERVER_URL
             }
         })
     } catch (err) {
-        logger.error(`Application error`, { meta: err })
+        logger.error(`APPLICATION ERROR`, { meta: err })
         server.close((error) => {
             if (error) {
-                logger.error(`Application error`, { meta: error })
+                logger.error(`APPLICATION ERROR`, { meta: error })
             }
             process.exit(1)
         })
